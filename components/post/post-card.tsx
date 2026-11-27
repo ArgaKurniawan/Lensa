@@ -84,14 +84,14 @@ export function PostCard({ post, currentUserId }: PostCardProps) {
         </button>
       </header>
 
-      {/* 2. Gambar Utama Postingan (Rasio 4:3) dengan Next.js Image fill & Overlay Gradien */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-surface-muted)]">
+      {/* 2. Gambar Utama Postingan (Rasio 4:3) dengan Next.js Image & Overlay Gradien */}
+      <div className="relative w-full overflow-hidden bg-[var(--color-surface-muted)]">
         <Image
           src={post.image_url}
           alt={post.title || 'Foto analog'}
-          fill
-          sizes="(max-width: 768px) 100vw, 600px"
-          className="object-cover transition-transform duration-500 hover:scale-[1.02]"
+          width={800}
+          height={600}
+          className="w-full h-auto object-cover transition-transform duration-500 hover:scale-[1.02]"
         />
 
         {/* Overlay Gradien Hitam di Atas Gambar dengan z-10 */}
