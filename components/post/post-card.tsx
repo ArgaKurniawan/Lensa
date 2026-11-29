@@ -4,8 +4,6 @@ import {
   MessageCircle,
   Share2,
   MapPin,
-  Camera,
-  Aperture,
   MoreHorizontal,
 } from 'lucide-react'
 import type { PostWithAuthor } from '@/types'
@@ -84,7 +82,7 @@ export function PostCard({ post, currentUserId }: PostCardProps) {
         </button>
       </header>
 
-      {/* 2. Gambar Utama Postingan (Rasio 4:3) dengan Next.js Image & Overlay Gradien (Tanpa Sudut Bulat) */}
+      {/* 2. Gambar Utama Postingan (Rasio 4:3) dengan Next.js Image & Overlay Negative Film */}
       <div className="relative w-full aspect-[4/3] overflow-hidden bg-[var(--color-surface-muted)]">
         <Image
           src={post.image_url}
@@ -94,52 +92,19 @@ export function PostCard({ post, currentUserId }: PostCardProps) {
           className="object-cover transition-transform duration-500 hover:scale-[1.02]"
         />
 
-        {/* Overlay Gradien Hitam di Atas Gambar dengan z-10 */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-black/75 via-black/35 to-transparent px-4 py-3 font-mono text-[11px] tracking-wider text-white/95 uppercase">
-          <span className="drop-shadow-sm">{post.frame_info || 'FRAME • 35MM'}</span>
-          <span className="rounded bg-black/40 px-1.5 py-0.5 font-bold tracking-widest text-[10px] text-amber-300 backdrop-blur-xs">
+        {/* Overlay Bergaya Negative Film di Atas Gambar */}
+        <div className="pointer-events-none absolute top-0 inset-x-0 w-full p-4 flex justify-between items-start bg-gradient-to-b from-black/60 via-black/20 to-transparent z-10">
+          <span className="text-white text-xs font-medium tracking-widest drop-shadow-md">
+            {post.frame_info || 'FRAME • 35MM'}
+          </span>
+          <span className="bg-black/70 backdrop-blur-sm text-amber-300 text-[10px] font-bold tracking-widest px-2 py-0.5 rounded">
             35MM
           </span>
         </div>
       </div>
 
-      {/* 3. Bar Metadata Kamera & Film */}
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-2.5 text-xs text-[var(--color-text-muted)] sm:px-6">
-        {/* Kamera */}
-        {post.camera && (
-          <div className="flex items-center gap-1.5">
-            <Camera className="h-4 w-4 text-[var(--color-primary)]" />
-            <span className="font-medium text-[var(--color-text-main)]">{post.camera}</span>
-          </div>
-        )}
-
-        {/* Lensa */}
-        {post.lens && (
-          <div className="flex items-center gap-1.5">
-            <Aperture className="h-4 w-4 text-[var(--color-primary)]" />
-            <span>{post.lens}</span>
-          </div>
-        )}
-
-        {/* Exposure */}
-        {post.exposure && (
-          <div className="flex items-center gap-1.5 font-mono">
-            <span>{post.exposure}</span>
-          </div>
-        )}
-
-        {/* Film Stock */}
-        {post.film_stock && (
-          <div className="ml-auto flex items-center gap-1.5">
-            <span className="rounded-md border border-[var(--color-primary)]/20 bg-[var(--color-primary-soft)] px-2 py-0.5 font-medium text-[var(--color-primary)]">
-              {post.film_stock}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* 4. Konten Teks (Judul, Caption, Tags) */}
-      <div className="space-y-3 p-4 sm:p-6">
+      {/* 3. Konten Teks (Judul, Caption, Tags) */}
+      <div className="space-y-3 px-4 pt-5 pb-4 sm:px-6 sm:pt-5 sm:pb-6">
         <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--color-text-main)]">
           {post.title}
         </h2>

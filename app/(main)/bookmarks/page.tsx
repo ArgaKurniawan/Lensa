@@ -124,16 +124,8 @@ export default async function BookmarksPage() {
     })
 
   return (
-    <div className="space-y-6 pb-20">
-      <header className="mb-2">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--color-text-main)] sm:text-3xl">
-          Frame Tersimpan
-        </h1>
-        <p className="mt-1 text-xs text-[var(--color-text-muted)] sm:text-sm">
-          Koleksi frame fotografi analog yang kamu simpan untuk inspirasi.
-        </p>
-      </header>
-
+    <div className="space-y-6 max-w-[600px] mx-auto w-full pb-20">
+    
       {error && (
         <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-5 text-sm text-red-600 dark:text-red-400">
           <p className="font-semibold">Gagal memuat frame tersimpan:</p>

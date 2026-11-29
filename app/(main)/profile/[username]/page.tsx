@@ -170,7 +170,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
             {posts.map((post) => (
               <Link
                 key={post.id}
-                href={`/feed#${post.id}`}
+               href={`/post/${post.id}`}
                 className="group relative aspect-square overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] transition-all hover:shadow-md"
               >
                 {/* Foto Post */}
