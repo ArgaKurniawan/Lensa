@@ -1,4 +1,4 @@
-import { Home, Compass, Bookmark, Bell, User, ShieldCheck } from 'lucide-react'
+import { Home, Compass, PlusSquare, Bookmark, Bell, User, ShieldCheck } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 export interface NavItem {
@@ -10,7 +10,8 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Feed', href: '/feed', icon: Home },
-  { label: 'Jelajahi', href: '/explore', icon: Compass },
+  { label: 'Jelajah', href: '/explore', icon: Compass },
+  { label: 'Unggah Foto', href: '/new', icon: PlusSquare },
   { label: 'Tersimpan', href: '/bookmarks', icon: Bookmark },
   { label: 'Notifikasi', href: '/notifications', icon: Bell },
   { label: 'Profil', href: '/profile', icon: User },

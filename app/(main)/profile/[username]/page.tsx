@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Heart, MessageCircle, Grid, Settings } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { FollowButton } from '@/components/user/follow-button'
+import { LogoutButton } from '@/components/auth/logout-button'
 import type { Profile } from '@/types'
 
 export const dynamic = 'force-dynamic'
@@ -91,15 +92,19 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               </div>
 
               {/* Tombol Aksi */}
-              <div>
+              <div className="flex items-center gap-2 flex-wrap">
                 {isOwnProfile ? (
-                  <button
-                    type="button"
-                    className="flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-5 py-2 text-sm font-semibold text-[var(--color-text-main)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] active:scale-95"
-                  >
-                    <Settings className="h-4 w-4" />
-                    <span>Edit Profil</span>
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      className="flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-5 py-2 text-sm font-semibold text-[var(--color-text-main)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] active:scale-95"
+                    >
+                      <Settings className="h-4 w-4" />
+                      <span>Edit Profil</span>
+                    </button>
+                    {/* Tombol Logout — terlihat di mobile karena sidebar tersembunyi */}
+                    <LogoutButton variant="outline" className="rounded-full px-5 py-2" />
+                  </>
                 ) : (
                   <FollowButton
                     targetUserId={profile.id}

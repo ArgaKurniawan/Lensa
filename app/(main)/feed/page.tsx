@@ -210,10 +210,10 @@ export default async function FeedPage() {
   })
 
   return (
-    <div className="space-y-6 pb-20">
+    <div className="w-full">
       {/* Tampilkan banner error jika query database gagal */}
       {queryError && (
-        <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-5 text-sm text-red-600 dark:text-red-400">
+        <div className="mx-auto mb-6 max-w-[600px] rounded-2xl border border-red-500/30 bg-red-500/10 p-5 text-sm text-red-600 dark:text-red-400">
           <p className="font-semibold">Gagal memuat feed dari database:</p>
           <p className="mt-1 font-mono text-xs">{queryError.message}</p>
           {queryError.hint && (
@@ -223,15 +223,18 @@ export default async function FeedPage() {
       )}
 
       {posts.length === 0 && !queryError ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] py-16 px-6 text-center shadow-xs">
+        <div className="mx-auto flex max-w-[600px] flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] py-16 px-6 text-center shadow-xs">
           <p className="font-sans text-base text-[var(--color-text-muted)]">
             Belum ada frame yang diunggah.
           </p>
         </div>
       ) : (
-        posts.map((post) => (
-          <PostCard key={post.id} post={post} currentUserId={user?.id} />
-        ))
+        /* Pembungkus PostCard dengan batas lebar 600px di tengah layar */
+        <div className="max-w-[600px] w-full mx-auto pb-20 flex flex-col gap-6">
+          {posts.map((post) => (
+            <PostCard key={post.id} post={post} currentUserId={user?.id} />
+          ))}
+        </div>
       )}
     </div>
   )

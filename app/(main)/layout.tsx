@@ -9,29 +9,40 @@ export default async function MainLayout({ children }: { children: React.ReactNo
     data: { user },
   } = await supabase.auth.getUser()
 
-  let currentUserUsername: string | null = null
+  let currentUserProfile: {
+    username: string
+    display_name: string
+    avatar_url: string | null
+  } | null = null
 
   if (user) {
     const { data: profile } = await supabase
       .from('profiles')
-      .select('username')
+      .select('username, display_name, avatar_url')
       .eq('id', user.id)
       .maybeSingle()
 
-    currentUserUsername = profile?.username || null
+    if (profile) {
+      currentUserProfile = profile
+    }
   }
 
   return (
-    <div className="flex min-h-screen">
-      {/* Sidebar kiri — fixed pada desktop */}
-      <Sidebar currentUserUsername={currentUserUsername} />
+    <div className="flex min-h-screen bg-[var(--color-bg)] text-[var(--color-text-main)]">
+      {/* Sidebar kiri — sticky top-0 dengan tinggi penuh */}
+      <Sidebar
+        currentUser={currentUserProfile}
+        currentUserUsername={currentUserProfile?.username}
+      />
 
-      {/* Area konten utama dengan padding bawah khusus mobile agar tidak tertutup nav */}
-      <main className="flex-1 md:ml-64">
-        <div className="mx-auto max-w-2xl px-4 py-6 pb-20 md:pb-0">{children}</div>
+      {/* Area konten utama — w-full flex justify-center agar konten rapi berada di tengah sisa layar desktop */}
+      <main className="flex-1 min-w-0 w-full flex justify-center">
+        <div className="w-full max-w-5xl px-4 py-6 md:py-8 pb-24 md:pb-8">
+          {children}
+        </div>
       </main>
 
-      {/* Mobile Navigation bar — fixed pada mobile */}
+      {/* Mobile Navigation bar — khusus layar kecil */}
       <MobileNav />
     </div>
   )
