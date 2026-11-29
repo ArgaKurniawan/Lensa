@@ -67,7 +67,7 @@ export function CreatePostForm() {
   return (
     <form
       action={formAction}
-      encType="multipart/form-data"
+
       className="space-y-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm md:p-8"
     >
       {/* Pesan Error */}

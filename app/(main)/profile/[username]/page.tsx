@@ -51,12 +51,16 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
   // 4. Query semua postingan milik user ini (terbaru di atas)
   const { data: rawPosts, error: postsError } = await supabase
     .from('posts')
-    .select('id, image_url, title, frame_info, film_stock, camera, like_count, comment_count, created_at')
+    .select('id, image_url, title, film_stock, camera, like_count, comment_count, created_at')
     .eq('author_id', profile.id)
     .order('created_at', { ascending: false })
 
   if (postsError) {
-    console.error('Error fetching user posts:', postsError)
+    //console.error('Error fetching user posts:', postsError)
+    console.error('Error Message:', postsError.message)
+    console.error('Error Details:', postsError.details)
+    console.error('Error Hint:', postsError.hint)
+
   }
 
   const posts = rawPosts || []

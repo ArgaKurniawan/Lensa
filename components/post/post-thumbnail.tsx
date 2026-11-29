@@ -12,7 +12,7 @@ export interface PostThumbnailProps {
 export function PostThumbnail({ post }: PostThumbnailProps) {
   return (
     <Link
-      href={`/feed#${post.id}`}
+      href={`/post/${post.id}`}
       className="group relative aspect-square overflow-hidden rounded-2xl bg-[var(--color-surface-muted)] transition-all duration-300 hover:opacity-95 block"
     >
       <Image
