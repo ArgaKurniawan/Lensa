@@ -109,6 +109,7 @@ export default async function BookmarksPage() {
         camera: p.camera || '',
         lens: p.lens || '',
         exposure: p.exposure || '',
+        iso: p.iso || '',
         title: p.title || 'Tanpa Judul',
         caption: p.caption || '',
         tags,

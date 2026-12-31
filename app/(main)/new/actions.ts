@@ -32,6 +32,7 @@ export async function createPost(
     camera: formData.get('camera') || undefined,
     lens: formData.get('lens') || undefined,
     exposure: formData.get('exposure') || undefined,
+    iso: formData.get('iso') || undefined,
     film_stock: formData.get('film_stock') || undefined,
     tags: formData.get('tags') || undefined,
   }
@@ -103,6 +104,7 @@ export async function createPost(
       camera: validatedData.camera || null,
       lens: validatedData.lens || null,
       exposure: validatedData.exposure || null,
+      iso: validatedData.iso || null,
       film_stock: validatedData.film_stock || null,
     }
 

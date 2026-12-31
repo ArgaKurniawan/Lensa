@@ -34,6 +34,7 @@ export interface PostWithAuthor {
   camera: string
   lens: string
   exposure: string
+  iso?: string
   title: string
   caption: string
   tags: string[]

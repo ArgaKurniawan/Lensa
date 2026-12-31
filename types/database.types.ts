@@ -41,6 +41,7 @@ export interface Post {
   film_stock: string | null
   camera: string | null
   lens: string | null
+  iso: string | null
   visibility: VisibilityType
   likes_count: number
   comments_count: number

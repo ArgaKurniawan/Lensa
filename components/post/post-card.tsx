@@ -5,6 +5,10 @@ import {
   Share2,
   MapPin,
   MoreHorizontal,
+  Camera,
+  Aperture,
+  Film,
+  Timer,
 } from 'lucide-react'
 import type { PostWithAuthor } from '@/types'
 import { timeAgo } from '@/lib/utils'
@@ -21,6 +25,25 @@ interface PostCardProps {
 export function PostCard({ post, currentUserId }: PostCardProps) {
   // Cek apakah user yang sedang login adalah pemilik post ini
   const isOwner = Boolean(currentUserId && currentUserId === post.author_id)
+
+  const formattedIso = post.iso?.trim()
+    ? /^iso\b/i.test(post.iso.trim())
+      ? post.iso.trim().toUpperCase()
+      : `ISO ${post.iso.trim()}`
+    : ''
+
+  const exposureWithIso = [post.exposure?.trim(), formattedIso].filter(Boolean).join(' · ')
+
+  const metadataItems = [
+    post.camera?.trim() && { key: 'camera', icon: Camera, label: post.camera.trim() },
+    post.lens?.trim() && { key: 'lens', icon: Aperture, label: post.lens.trim() },
+    post.film_stock?.trim() && { key: 'film', icon: Film, label: post.film_stock.trim() },
+    exposureWithIso && { key: 'exposure', icon: Timer, label: exposureWithIso },
+  ].filter(Boolean) as Array<{
+    key: string
+    icon: typeof Camera
+    label: string
+  }>
 
   return (
     <article className="relative w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-sm transition-shadow hover:shadow-md">
@@ -103,7 +126,30 @@ export function PostCard({ post, currentUserId }: PostCardProps) {
         </div>
       </div>
 
-      {/* 3. Konten Teks (Judul, Caption, Tags) */}
+      {/* 3. Bar Metadata Foto (Kamera, Lensa, Film Stock, Exposure & ISO) */}
+      {metadataItems.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-xs text-[var(--color-text-muted)] sm:px-6">
+          {metadataItems.map((item, index) => (
+            <div key={item.key} className="flex items-center gap-2.5">
+              {index > 0 && (
+                <span aria-hidden="true" className="text-[var(--color-text-muted)]/60">
+                  •
+                </span>
+              )}
+              <span className="inline-flex items-center gap-1.5">
+                <item.icon
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--color-text-muted)]"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span>{item.label}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* 4. Konten Teks (Judul, Caption, Tags) */}
       <div className="space-y-3 px-4 pt-5 pb-4 sm:px-6 sm:pt-5 sm:pb-6">
         <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--color-text-main)]">
           {post.title}

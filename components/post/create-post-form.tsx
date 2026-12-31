@@ -184,17 +184,23 @@ export function CreatePostForm() {
         />
       </div>
 
-      {/* Grid 2 Kolom untuk Film Stock & Exposure */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {/* Grid 3 Kolom untuk Film Stock, Exposure, & ISO */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Input
           label="Film Stock"
           name="film_stock"
-          placeholder="misal: Kodak Portra 400, Ilford HP5"
+          placeholder="misal: Kodak Portra 400"
         />
         <Input
           label="Exposure"
           name="exposure"
           placeholder="misal: f/2.8 · 1/125s"
+        />
+        <Input
+          label="ISO"
+          name="iso"
+          placeholder="misal: 400"
+          maxLength={20}
         />
       </div>
 

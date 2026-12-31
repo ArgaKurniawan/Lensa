@@ -13,6 +13,7 @@ export const createPostSchema = z.object({
   camera: z.string().max(100).optional(),
   lens: z.string().max(100).optional(),
   exposure: z.string().max(50).optional(),
+  iso: z.string().max(20, 'ISO maksimal 20 karakter').optional(),
   film_stock: z.string().max(100).optional(),
   tags: z.string().optional(), // String dipisah koma, misal: "Portra400, Kopi"
   alt_text: z.string().max(500).optional(),

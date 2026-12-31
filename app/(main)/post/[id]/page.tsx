@@ -145,6 +145,7 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
     camera: rawPost.camera || '',
     lens: rawPost.lens || '',
     exposure: rawPost.exposure || '',
+    iso: rawPost.iso || '',
     title: rawPost.title || 'Tanpa Judul',
     caption: rawPost.caption || '',
     tags,
