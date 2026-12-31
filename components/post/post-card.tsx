@@ -105,7 +105,7 @@ export function PostCard({ post, currentUserId }: PostCardProps) {
         </button>
       </header>
 
-      {/* 2. Gambar Utama Postingan (Rasio 4:3) dengan Next.js Image & Overlay Negative Film */}
+      {/* 2. Gambar Utama Postingan (Rasio 4:3) dengan Next.js Image */}
       <div className="relative w-full aspect-[4/3] overflow-hidden bg-[var(--color-surface-muted)]">
         <Image
           src={post.image_url}
@@ -114,16 +114,6 @@ export function PostCard({ post, currentUserId }: PostCardProps) {
           sizes="(max-width: 768px) 100vw, 600px"
           className="object-cover transition-transform duration-500 hover:scale-[1.02]"
         />
-
-        {/* Overlay Bergaya Negative Film di Atas Gambar */}
-        <div className="pointer-events-none absolute top-0 inset-x-0 w-full p-4 flex justify-between items-start bg-gradient-to-b from-black/60 via-black/20 to-transparent z-10">
-          <span className="text-white text-xs font-medium tracking-widest drop-shadow-md">
-            {post.frame_info || 'FRAME • 35MM'}
-          </span>
-          <span className="bg-black/70 backdrop-blur-sm text-amber-300 text-[10px] font-bold tracking-widest px-2 py-0.5 rounded">
-            35MM
-          </span>
-        </div>
       </div>
 
       {/* 3. Bar Metadata Foto (Kamera, Lensa, Film Stock, Exposure & ISO) */}

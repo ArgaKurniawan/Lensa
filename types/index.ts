@@ -29,7 +29,6 @@ export interface PostWithAuthor {
   author_id: string
   image_url: string
   image_path: string
-  frame_info: string
   film_stock: string
   camera: string
   lens: string

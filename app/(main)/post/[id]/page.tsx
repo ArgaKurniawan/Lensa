@@ -140,7 +140,6 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
     author_id: rawPost.author_id,
     image_url: rawPost.image_url,
     image_path: rawPost.image_path || '',
-    frame_info: 'FRAME • 35MM',
     film_stock: rawPost.film_stock || '',
     camera: rawPost.camera || '',
     lens: rawPost.lens || '',

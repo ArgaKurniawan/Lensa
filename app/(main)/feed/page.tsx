@@ -190,7 +190,6 @@ export default async function FeedPage() {
       author_id: p.author_id,
       image_url: p.image_url,
       image_path: p.image_path || '',
-      frame_info: 'FRAME • 35MM',
       film_stock: p.film_stock || '',
       camera: p.camera || '',
       lens: p.lens || '',
